@@ -205,3 +205,109 @@ strong {
     flex-wrap: wrap;
   }
 }
+
+/* ☆ Reproductor de covers ☆ */
+#reproductor {
+  background-color: #281646;
+  border: 2px solid #f4b5c1;
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 520px;
+  margin: 20px auto;
+}
+
+.rep-actual {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.rep-titulo {
+  font-size: 1.15em;
+  font-weight: bold;
+  color: #f4b5c1;
+}
+
+.rep-artista {
+  font-size: 0.85em;
+  color: #a49cba;
+}
+
+.rep-progreso,
+.rep-volumen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8em;
+  color: #d6def3;
+}
+
+.rep-progreso input,
+.rep-volumen input {
+  flex: 1;
+}
+
+#reproductor input[type=range] {
+  accent-color: #f4b5c1;
+  cursor: pointer;
+}
+
+.rep-controles {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+#reproductor button {
+  background-color: #354f90;
+  color: #fceaff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+#reproductor button:hover {
+  background-color: #405eac;
+}
+
+#reproductor button.activo,
+#reproductor #repPlay {
+  background-color: #f4b5c1;
+  color: #281646;
+}
+
+#reproductor #repPlay {
+  width: 50px;
+}
+
+.rep-lista {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.rep-lista li {
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rep-lista li:hover {
+  background-color: #354f90;
+}
+
+.rep-lista li.sonando {
+  background-color: #405eac;
+  color: #f4b5c1;
+  font-weight: bold;
+}
+
+.rep-lista .num {
+  color: #a49cba;
+  margin-right: 6px;
+}

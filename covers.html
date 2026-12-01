@@ -51,108 +51,37 @@
         <h1 class="advertencia">※ NINGUNA CANCION ES MIA, TODOS LOS DERECHOS VAN A SUS RESPECTIVOS AUTORES ※</h1>
         </p>
 
-            <p><strong>Reincarnation Apple</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Manzana de RENCARNACION.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-        <p><strong>Ghosts Play To The Audience</strong></p>
-        <audio controls>
-      <source src="covers d cazu teto/Ghosts Play To The Audience.mp3" type="audio/mpeg">
-       Tu navegador no puede reproducir esto :[
-      </audio>
+            <!-- ☆ Reproductor de covers ☆ -->
+            <div id="reproductor">
+              <div class="rep-actual">
+                <div class="rep-titulo" id="repTitulo">Elige un cover</div>
+                <div class="rep-artista" id="repArtista">Cover de Cazu teto ☆</div>
+                <div class="rep-mix" id="repMix"></div>
+              </div>
 
-        <p><strong>World Is Mine</strong></p>
-        <audio controls>
-        <source src="covers d cazu teto/World is mine (REMAKE, con instrumental levemente con miku).mp3" type="audio/mpeg">
-            Tu navegador no puede reproducir esto :[
-            </audio>
-            <p><strong>Abnormal Heat</strong></p>
-            <audio controls>        
-            <source src="covers d cazu teto/Abnormal heat.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-            <p><strong>Suicide Song</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Cancion de suicidio.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-            <p><strong>Ward Room 305</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Ward Room 305.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-            <p><strong>Hold, Release; Rakshasa and Carcasses</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Hold, Release; Rakshasa and Carcasses.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
+              <div class="rep-progreso">
+                <span id="repTiempo">0:00</span>
+                <input type="range" id="repBarra" min="0" max="100" value="0" step="0.1">
+                <span id="repDuracion">0:00</span>
+              </div>
 
-            <p><strong>Negaposi Continues</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Negaposi continues.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
+              <div class="rep-controles">
+                <button id="repAleatorio" title="Aleatorio">🔀</button>
+                <button id="repAnterior" title="Anterior">⏮</button>
+                <button id="repPlay" title="Reproducir / Pausar">▶</button>
+                <button id="repSiguiente" title="Siguiente">⏭</button>
+                <button id="repRepetir" title="Repetir canción">🔁</button>
+              </div>
 
-            <p><strong>Donut Hole</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Donut Hole.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
+              <div class="rep-volumen">
+                <button id="repMute" title="Silenciar">🔊</button>
+                <input type="range" id="repVolumen" min="0" max="1" step="0.01" value="0.8">
+              </div>
 
-            <p><strong>Love Colored Ward</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Love Colored Ward.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
+              <ul class="rep-lista" id="repLista"></ul>
 
-            <p><strong>Murder Case at The Mansion of Antiquarian Books</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/EL AUTOR M QUIERE MATAR OK (REMAKE).mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-
-            <p><strong>Two Sided Lovers</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Two Sided Lovers.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-
-            <p><strong>Francium</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Francium.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-
-            <p><strong>Bad Apple!!</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/Bad Apple!!.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-
-            <p><strong>私は雨 (I'm the rain)</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/I am the rain.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-
-            <p><strong>Iなんです (I am you)</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/I Nandesu (REMAKE).mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-
-            <p><strong>愚図 (Guzu)</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/omg mi hiperfijacion.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
-
-            <p><strong>めんへらーめん (Menheramen)</strong></p>
-            <audio controls>
-            <source src="covers d cazu teto/problemas MENTALES.mp3" type="audio/mpeg">
-             Tu navegador no puede reproducir esto :[
-            </audio>
+              <audio id="repAudio" preload="metadata">Tu navegador no puede reproducir esto :[</audio>
+            </div>
 
                 </main>
                 
@@ -162,6 +91,162 @@
       <p>Cazuela ~ Cazuela Web 2025</p>
     </footer>
     </div>
-</body>
+<script>
 
-    
+// ☆ REPRODUCTOR DE COVERS ☆
+// Para agregar un cover nuevo, añade una línea a esta lista:
+// { titulo: "Nombre que se ve", artista: "Artista original", archivo: "covers d cazu teto/archivo.mp3" },
+// Si dejas artista: "" vacío, simplemente no se muestra.
+
+const covers = [
+  { titulo: "♥ Lonely in Gorgeous ♥", artista: "Tommy February 6",  mix: "☆ Cazu ☆", archivo: "covers d cazu teto/♥ Lonely in Gorgeous ♥.mp3" },
+  { titulo: "Brain Fluid Explosion Girl", artista: "Rerulili", mix: "☆ Cazu ☆", archivo: "covers d cazu teto/Brain Fluid Explosion Girl.mp3" },
+  { titulo: "Denparadigm", artista: "Lumo", mix: "☆ Cazu ☆", archivo: "covers d cazu teto/Denparadigm.flac" },
+  { titulo: "Ego Rock", artista: "3", mix: "☆ Cazu ☆", archivo: "covers d cazu teto/Ego Rock.mp3" },
+  { titulo: "Kosho Yashiki Satsujin Jiken", artista: "Teniwoha", mix: "☆ Cazu ☆", archivo: "covers d cazu teto/Kosho Yashiki Satsujin Jiken.mp3" },
+  { titulo: "Looping the Rooms", artista: "Rerulili", mix: "☆ Cazu ☆", archivo: "covers d cazu teto/Looping in the rooms.mp3" },
+
+];
+
+// Elementos de la página
+const audio        = document.getElementById("repAudio");
+const lista        = document.getElementById("repLista");
+const titulo       = document.getElementById("repTitulo");
+const artista      = document.getElementById("repArtista");
+const barra        = document.getElementById("repBarra");
+const tiempoActual = document.getElementById("repTiempo");
+const duracion     = document.getElementById("repDuracion");
+const btnPlay      = document.getElementById("repPlay");
+const btnAnterior  = document.getElementById("repAnterior");
+const btnSiguiente = document.getElementById("repSiguiente");
+const btnAleatorio = document.getElementById("repAleatorio");
+const btnRepetir   = document.getElementById("repRepetir");
+const btnMute      = document.getElementById("repMute");
+const volumen      = document.getElementById("repVolumen");
+const mix          = document.getElementById("repMix");
+
+let indiceActual = -1;   // -1 = todavía no se eligió ninguna
+let aleatorio = false;
+let arrastrandoBarra = false;
+audio.volume = volumen.value;
+
+// Dibuja la lista de covers
+function dibujarLista() {
+  lista.innerHTML = "";
+  covers.forEach((c, i) => {
+    const li = document.createElement("li");
+    const num = document.createElement("span");
+    num.className = "num";
+    num.textContent = (i + 1) + ".";
+    li.appendChild(num);
+    li.appendChild(document.createTextNode(c.titulo));
+    if (c.artista) {
+      const art = document.createElement("span");
+      art.className = "art";
+      art.textContent = " ~ " + c.artista;
+      li.appendChild(art);
+    }
+    if (i === indiceActual) li.classList.add("sonando");
+    li.addEventListener("click", () => cargarCancion(i, true)); // clic = reproducir ese cover
+    lista.appendChild(li);
+  });
+}
+
+// Carga un cover (y lo reproduce si "reproducir" es true)
+function cargarCancion(i, reproducir) {
+  indiceActual = i;
+  audio.src = covers[i].archivo;
+  titulo.textContent = covers[i].titulo;
+  artista.textContent = covers[i].artista
+    ? covers[i].artista + " ~ cover de Cazu teto ☆"
+    : "Cover de Cazu teto ☆";
+    mix.textContent = covers[i].mix ? "Mixeado por: " + covers[i].mix : "";
+  barra.value = 0;
+  dibujarLista();
+  if (reproducir) audio.play();
+}
+
+function playPausa() {
+  if (indiceActual === -1) { cargarCancion(0, true); return; }
+  if (audio.paused) audio.play();
+  else audio.pause();
+}
+
+function siguiente() {
+  let i;
+  if (aleatorio && covers.length > 1) {
+    do { i = Math.floor(Math.random() * covers.length); } while (i === indiceActual);
+  } else {
+    i = (indiceActual + 1) % covers.length; // al final vuelve al primero
+  }
+  cargarCancion(i, true);
+}
+
+function anterior() {
+  // Si ya avanzó más de 3 segundos, reinicia el cover actual
+  if (audio.currentTime > 3) { audio.currentTime = 0; return; }
+  cargarCancion((indiceActual - 1 + covers.length) % covers.length, true);
+}
+
+// Botones
+btnPlay.addEventListener("click", playPausa);
+btnSiguiente.addEventListener("click", siguiente);
+btnAnterior.addEventListener("click", anterior);
+btnAleatorio.addEventListener("click", () => {
+  aleatorio = !aleatorio;
+  btnAleatorio.classList.toggle("activo", aleatorio);
+});
+btnRepetir.addEventListener("click", () => {
+  audio.loop = !audio.loop;
+  btnRepetir.classList.toggle("activo", audio.loop);
+});
+
+audio.addEventListener("play",  () => btnPlay.textContent = "⏸");
+audio.addEventListener("pause", () => btnPlay.textContent = "▶");
+audio.addEventListener("ended", siguiente); // al terminar, pasa al siguiente
+
+// Barra de progreso y tiempos
+function formatoTiempo(seg) {
+  if (isNaN(seg)) return "0:00";
+  const m = Math.floor(seg / 60);
+  const s = Math.floor(seg % 60).toString().padStart(2, "0");
+  return m + ":" + s;
+}
+audio.addEventListener("loadedmetadata", () => {
+  duracion.textContent = formatoTiempo(audio.duration);
+});
+audio.addEventListener("timeupdate", () => {
+  if (!arrastrandoBarra && audio.duration) {
+    barra.value = (audio.currentTime / audio.duration) * 100;
+  }
+  tiempoActual.textContent = formatoTiempo(audio.currentTime);
+});
+barra.addEventListener("input", () => {
+  arrastrandoBarra = true;
+  if (audio.duration) tiempoActual.textContent = formatoTiempo((barra.value / 100) * audio.duration);
+});
+barra.addEventListener("change", () => {
+  if (audio.duration) audio.currentTime = (barra.value / 100) * audio.duration;
+  arrastrandoBarra = false;
+});
+
+// Volumen y silencio
+function actualizarIconoVolumen() {
+  if (audio.muted || audio.volume === 0) btnMute.textContent = "🔇";
+  else if (audio.volume < 0.5)           btnMute.textContent = "🔉";
+  else                                   btnMute.textContent = "🔊";
+}
+volumen.addEventListener("input", () => {
+  audio.volume = volumen.value;
+  audio.muted = false;
+  actualizarIconoVolumen();
+});
+btnMute.addEventListener("click", () => {
+  audio.muted = !audio.muted;
+  actualizarIconoVolumen();
+});
+
+dibujarLista();
+</script>
+</body>
+</html>
